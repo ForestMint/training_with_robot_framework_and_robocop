@@ -1,37 +1,38 @@
 *** Settings ***
-Documentation     Example Robot Framework test suite
-Library           SeleniumLibrary
-Suite Setup       Open Browser To Login Page
-Suite Teardown    Close Browser
 
-*** Variables ***
-${BROWSER}        Chrome
-${URL}            https://example.com/login
-${USERNAME}       demo_user
-${PASSWORD}       secret_pass
+Library     Process
+Suite Teardown  Terminate All Processes     kill=True
+
 
 *** Test Cases ***
-Valid Login Should Succeed
-    [Documentation]    User logs in with valid credentials
-    Input Username And Password
-    Submit Login Form
-    Page Should Contain    Welcome, demo_user
 
-Invalid Login Should Fail
-    [Documentation]    User tries wrong password
-    Input Text    id=username    ${USERNAME}
-    Input Text    id=password    wrongpass
-    Click Button  id=login-button
-    Page Should Contain    Invalid username or password
+Ping test
+    #${hi} =    Set Variable    Hello, world!
+    #${hi} =    Set Variable    toto
+    ${hi} =    Set Variable    momo
+    Log To Console    ${hi}
 
-*** Keywords ***
-Open Browser To Login Page
-    Open Browser    ${URL}    ${BROWSER}
-    Maximize Browser Window
 
-Input Username And Password
-    Input Text    id=username    ${USERNAME}
-    Input Text    id=password    ${PASSWORD}
+    #${titi} =    Set variable if    ${hi} == Hello, world!
+    #...  "toto"
+    #...  "tata"
 
-Submit Login Form
-    Click Button    id=login-button
+
+
+
+    IF    "${hi}" == "Hello, world!"
+        ${titi} =    Set Variable     9
+    ELSE IF    "${hi}" == "toto"
+        ${titi} =    Set Variable     27
+    ELSE
+        Fail    hi can be equal only to "Hello, world!" or "toto" ; "${hi}" found
+        ${titi} =    Set Variable     81
+    END
+
+
+
+    Log To Console    ${titi}
+
+    ${result} =     Run Process ping 1.1.1.1 -c 1   shell=True  stdout=/home/user/stdout.txt
+    Log     all output: ${result.stdout}
+    Should Contain  ${result.stdout}    64 bytes from 1.1.1.1*

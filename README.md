@@ -51,6 +51,8 @@ source robotenv/bin/activate # activate the virtual environment called "robotenv
 # should display "(robotenv)" before your user@host in terminal
 ```
 
+sudo apt install python3-pip
+
 ```bash
 pip install -r requirements.txt # install the dependancies listed in requirements.txt in the currently activated virtual environment
 ```
